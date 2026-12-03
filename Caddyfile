@@ -15,6 +15,17 @@ web.autocentroltda.com.co {
 	header @assets Cache-Control "public, max-age=604800"
 }
 
+# Asistente virtual (panel y API). El chat no está conectado a la página todavía.
+asistente.autocentroltda.com.co {
+	encode zstd gzip
+	reverse_proxy agente_rag:5000
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Strict-Transport-Security "max-age=31536000"
+	}
+}
+
 # Acceso por IP para pruebas antes del cambio de DNS
 :80 {
 	root * /repo/site

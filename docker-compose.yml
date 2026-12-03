@@ -17,7 +17,13 @@ services:
       - repo:/repo:ro
       - caddy_data:/data
       - caddy_config:/config
+    networks:
+      - default
+      - autocentro_net
     restart: unless-stopped
+networks:
+  autocentro_net:
+    external: true
 volumes:
   repo:
   caddy_data:
