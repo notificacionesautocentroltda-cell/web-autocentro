@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prueba del asistente virtual — Autocentro</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--ink:#0E1630;--blue:#3352A5;--muted:#46506B;--line:#DDE2EE;--bg:#F4F6FB;--yellow:#F2B705}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Barlow',system-ui,sans-serif;font-size:17px;line-height:1.55}
+header{background:var(--ink)}
+header .w{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+header img{height:26px;width:auto;display:block}
+.tag{margin-left:auto;white-space:nowrap;background:var(--yellow);color:var(--ink);font-weight:700;font-size:13px;padding:4px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em}
+.w{max-width:820px;margin:0 auto;padding-left:20px;padding-right:20px}
+main{padding:44px 0 120px}
+h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 12px}
+h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:22px;margin:32px 0 10px;color:var(--blue)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+ul{padding-left:22px;margin:8px 0}
+li{margin:6px 0}
+.nota{color:var(--muted);font-size:15px}
+.cta{display:inline-block;margin-top:14px;background:var(--blue);color:#fff;border:0;font:inherit;font-weight:700;padding:12px 20px;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="assets/img/logo-light-sin-ltda.png" alt="Autocentro"><span class="tag">Pruebas internas</span></div></header>
+<main class="w">
+<h1>Pruebe el asistente virtual</h1>
+<p>Esta página es solo para funcionarios de Autocentro. Escríbale al asistente <strong>como lo haría un cliente</strong> y ayúdenos a encontrar lo que responde mal o no sabe.</p>
+<button class="cta" type="button" id="abrir">Abrir el chat</button>
+<p class="nota">También puede abrirlo con el botón redondo de la esquina inferior derecha.</p>
+
+<h2>Qué probar</h2>
+<div class="card"><ul>
+<li>Preguntas de <strong>su área</strong>: mecánica, repuestos, latonería y pintura, aseguradoras.</li>
+<li>Lo que los clientes preguntan todos los días: horarios, precios, tiempos, garantías, cómo llegar.</li>
+<li>Casos difíciles: carro varado, siniestro con aseguradora, queja, estado de un vehículo, alguien que recoge el carro de otro.</li>
+<li>Escriba con errores, en mayúsculas o con palabras de la calle, como escribe un cliente real.</li>
+</ul></div>
+
+<h2>Cómo reportar</h2>
+<div class="card"><ul>
+<li>Si una respuesta está mal, incompleta o suena rara, tome una <strong>captura</strong> y envíela a Jhon con una nota de cuál sería la respuesta correcta.</li>
+<li>Las preguntas que el asistente no sepa responder quedan registradas automáticamente para mejorarlo.</li>
+</ul></div>
+
+<h2>Importante</h2>
+<div class="card"><ul>
+<li>Es una <strong>prueba</strong>: el asistente todavía no está en la página pública y nadie de afuera ve estas conversaciones.</li>
+<li>Si el asistente le pide datos para una cita, puede usar datos inventados (por ejemplo, placa ABC123). Las solicitudes de prueba se borran antes de publicar el asistente.</li>
+<li>No comparta este enlace con clientes.</li>
+</ul></div>
+</main>
+<script src="assets/asistente-widget.js" data-api="https://asistente.autocentroltda.com.co" data-empresa="autocentro" data-title="Asistente Autocentro" data-color="#3352A5" data-demo="true" defer></script>
+<script>
+document.getElementById('abrir').addEventListener('click', function () {
+  var b = document.getElementById('traccion-btn');
+  if (b) b.click(); else window.scrollTo(0, document.body.scrollHeight);
+});
+</script>
+</body>
+</html>
