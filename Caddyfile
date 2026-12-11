@@ -15,7 +15,7 @@ web.autocentroltda.com.co {
 	header @assets Cache-Control "public, max-age=604800"
 }
 
-# Asistente virtual (panel y API). El chat no está conectado a la página todavía.
+# Asistente virtual (panel y API). El chat está conectado a la página desde el 11-dic-2026.
 asistente.autocentroltda.com.co {
 	encode zstd gzip
 	reverse_proxy agente_rag:5000
