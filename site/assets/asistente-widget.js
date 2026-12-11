@@ -12,7 +12,7 @@
   var DEMO = s.getAttribute('data-demo') === 'true';
   var AVATAR = s.getAttribute('data-avatar') || ''; /* opcional: URL de una imagen de la mascota/asistente */
   if (!/^(https:\/\/|\/|[\w.-]+\/)[^\s"'<>]*$/i.test(AVATAR)) AVATAR = '';
-  var SALUDO = '', POLITICA = '';
+  var SALUDO = '', POLITICA = /^https:\/\//.test(s.getAttribute('data-politica') || '') ? s.getAttribute('data-politica') : ''; /* Ajuste Autocentro: política fija desde la página */
   if (!API || !EMP) return;
 
   /* ---- almacenamiento seguro (puede fallar en modo privado) ---- */
@@ -222,7 +222,7 @@
     if (!c) return;
     if (!s.getAttribute('data-color')) aplicarColor(c.color);
     if (!s.getAttribute('data-title') && c.nombre_agente) ttl.textContent = c.nombre_agente;
-    SALUDO = c.saludo || ''; POLITICA = /^https:\/\//.test(c.url_politica || '') ? c.url_politica : '';
+    SALUDO = c.saludo || ''; if (/^https:\/\//.test(c.url_politica || '')) POLITICA = c.url_politica;
     if (!consent.childNodes.length) return;
     if (!CONSENT && box.classList.contains('open')) mostrarConsentimiento();
   }).catch(function () {});
