@@ -252,7 +252,7 @@ a{color:#F2B705}a:hover{color:#FFD24D}
 </div>
 </div>
 <div style="padding: 14px 16px; display: flex; gap: 10px; border-top: 1px solid #DDE2EE">
-<label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Escriba su mensaje</span><input type="text" placeholder="Escriba su mensaje…" style="flex: 1; min-width: 0; font: inherit; padding: 12px 14px; border: 1px solid #B9C1D6; border-radius: 999px"></label>
+<label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Escriba su mensaje</span><textarea rows="1" maxlength="600" placeholder="Escriba su mensaje…" style="flex: 1; min-width: 0; font: inherit; padding: 12px 14px; border: 1px solid #B9C1D6; border-radius: 22px; resize: none; line-height: 1.35; max-height: 130px; overflow-y: auto"></textarea></label>
 <button type="button" aria-label="Enviar mensaje" class="ac-btn" style="width: 46px; height: 46px; border-radius: 50%; border: 0; background: #F2B705; color: #0E1630; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="M22 2 15 22l-4-9-9-4z"></path></svg></button>
 </div>
 <p style="margin: 0; padding: 0 16px 14px; font-size: 13px; color: #46506B">También puede escribirnos por <a href="https://wa.me/573174294815" target="_blank" rel="noopener" style="color: #3352A5; font-weight: 600">WhatsApp al 317 429 4815</a>. Al escribirnos acepta nuestra <a href="politica-de-datos.html" style="color: #3352A5; font-weight: 600">Política de tratamiento de datos personales</a> (Ley 1581 de 2012).</p>
@@ -274,7 +274,7 @@ a{color:#F2B705}a:hover{color:#FFD24D}
 
 </div>
 
-<script src="assets/asistente-widget.js?v=3" data-politica="https://web.autocentroltda.com.co/politica-de-datos.html" data-api="https://asistente.autocentroltda.com.co" data-empresa="autocentro" data-title="Asistente virtual de Autocentro" data-color="#F2B705" data-etiqueta="Agende por chat" defer></script>
+<script src="assets/asistente-widget.js?v=4" data-politica="https://web.autocentroltda.com.co/politica-de-datos.html" data-api="https://asistente.autocentroltda.com.co" data-empresa="autocentro" data-title="Asistente virtual de Autocentro" data-color="#F2B705" data-etiqueta="Agende por chat" defer></script>
 <script>
 /* Conecta los botones y el panel de chat de la página con el asistente virtual. */
 (function(){
@@ -295,10 +295,14 @@ a{color:#F2B705}a:hover{color:#FFD24D}
     e.preventDefault(); hablar(a.getAttribute('data-chat'));
   });
   var c=document.getElementById('chat'); if(!c) return;
-  var i=c.querySelector('input[type=text]'), b=c.querySelector('button[aria-label="Enviar mensaje"]');
-  function go(){ var t=(i.value||'').trim(); i.value=''; hablar(t); }
+  var i=c.querySelector('textarea'), b=c.querySelector('button[aria-label="Enviar mensaje"]');
+  /* Varios renglones como WhatsApp: en celular Enter baja de renglón y se envía con el botón; en computador Enter envía y Shift+Enter baja de renglón. */
+  var tactil=window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  function alto(){ i.style.height='auto'; i.style.height=Math.min(i.scrollHeight,130)+'px'; }
+  function go(){ var t=(i.value||'').trim(); i.value=''; alto(); hablar(t); }
   b.addEventListener('click',go);
-  i.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } });
+  i.addEventListener('input',alto);
+  i.addEventListener('keydown',function(e){ if(e.key==='Enter' && !e.shiftKey && !tactil && !e.isComposing){ e.preventDefault(); go(); } });
 })();
 </script>
 </body>

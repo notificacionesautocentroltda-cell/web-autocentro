@@ -13,6 +13,9 @@ web.autocentroltda.com.co {
 	}
 	@assets path /assets/*
 	header @assets Cache-Control "public, max-age=604800"
+	# Las páginas se revalidan siempre: así cada cambio (y la versión ?v= del chat) llega de una vez a los celulares.
+	@paginas path / *.html
+	header @paginas Cache-Control "no-cache"
 }
 
 # Asistente virtual (panel y API). El chat está conectado a la página desde el 11-dic-2026.
