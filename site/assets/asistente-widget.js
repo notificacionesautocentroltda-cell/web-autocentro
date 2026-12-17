@@ -75,7 +75,8 @@
     '.traccion-m.user{background:var(--tc);color:var(--tt);margin-left:auto;border-bottom-right-radius:4px}' +
     '.traccion-m.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}' +
     '.traccion-foot{display:flex;gap:8px;padding:10px;border-top:1px solid #e5e7eb;background:#fff}' +
-    '#traccion-input-text{flex:1;border:1px solid #cbd5e1;border-radius:20px;padding:9px 14px;font:inherit;min-width:0}' +
+    '#traccion-input-text{flex:1;border:1px solid #cbd5e1;border-radius:18px;padding:9px 14px;font:inherit;min-width:0;resize:none;overflow-y:auto;line-height:1.35;max-height:120px}' +
+    '.traccion-foot{align-items:flex-end}#traccion-send{min-height:38px}.traccion-m.user{white-space:pre-wrap}' +
     '#traccion-send{border:0;border-radius:20px;padding:0 16px;color:var(--tt);background:var(--tc);cursor:pointer;font-weight:600}' +
     '#traccion-send:disabled{opacity:.5;cursor:default}' +
     '.traccion-consent{padding:16px;background:#fff;flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;font-size:13px}' +
@@ -112,7 +113,7 @@
   if (DEMO) box.appendChild(el('div', 'traccion-demo', 'Versión de demostración · no es el canal oficial'));
   var msgs = el('div', 'traccion-msgs'); msgs.setAttribute('aria-live', 'polite');
   var foot = el('div', 'traccion-foot');
-  var inp = el('input'); inp.id = 'traccion-input-text'; inp.type = 'text'; inp.maxLength = 600; inp.placeholder = 'Escriba su mensaje…'; inp.setAttribute('aria-label', 'Mensaje');
+  var inp = el('textarea'); inp.id = 'traccion-input-text'; inp.rows = 1; inp.maxLength = 600; inp.placeholder = 'Escriba su mensaje…'; inp.setAttribute('aria-label', 'Mensaje');
   var send = el('button', null, 'Enviar'); send.id = 'traccion-send'; send.type = 'button';
   foot.appendChild(inp); foot.appendChild(send);
   var consent = el('div', 'traccion-consent');
@@ -197,7 +198,7 @@
   function enviar() {
     var t = inp.value.trim();
     if (!t || ocupado) return;
-    ocupado = true; send.disabled = true; inp.value = '';
+    ocupado = true; send.disabled = true; inp.value = ''; ajustarAlto();
     burbuja(t, 'user');
     var esp = burbuja('Escribiendo…', 'bot'); esp.classList.add('traccion-typing');
     var ctl = ('AbortController' in window) ? new AbortController() : null;
@@ -215,7 +216,12 @@
       .then(function () { clearTimeout(to); ocupado = false; send.disabled = false; inp.focus(); });
   }
   send.addEventListener('click', enviar);
-  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); enviar(); } });
+  /* Ajuste Autocentro: varios renglones como WhatsApp. En computador Enter envía y Shift+Enter hace salto de línea;
+     en celular Enter hace salto de línea y se envía con el botón. */
+  var TACTIL = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  function ajustarAlto() { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 120) + 'px'; }
+  inp.addEventListener('input', ajustarAlto);
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !TACTIL && !e.isComposing) { e.preventDefault(); enviar(); } });
 
   /* ---- configuración pública (color, saludo, política) ---- */
   fetch(API + '/api/publico?empresa=' + encodeURIComponent(EMP)).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
